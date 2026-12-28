@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+DONUTTIES PORTFOLIO — EASY EDITING GUIDE
+
+OPEN & EDIT
+1. Open this HTML file in VS Code, Notepad++, or another code editor.
+2. Press Ctrl+F and search for an [EDIT: ...] label.
+3. Change the text between the HTML tags. Keep the tags themselves.
+4. Save, then refresh the browser tab.
+
+QUICK FIND
+[EDIT: PAGE TITLE]                 Browser tab title
+[EDIT: HERO HEADLINE]              Large heading in the dark hero
+[EDIT: HERO INTRO]                 Intro paragraph below the heading
+[EDIT: ABOUT ME]                   About section paragraph
+[EDIT: JOB SCOPE ITEM 01–04]       Responsibility cards
+[EDIT: GO-ECOMMERCE SCREENSHOTS]   Profile and sales report placeholders
+[EDIT: KEY CONTRIBUTION 01–03]     Contribution statements
+[EDIT: SKILL 01–03]                Skills cards
+[EDIT: REFLECTION]                 Reflection heading and paragraphs
+[EDIT: FOOTER]                     Bottom text
+
+ADDING YOUR IMAGES
+The image links are already written into this HTML file. Create an "images" folder
+beside index.html, then add your files using these exact filenames:
+- profile.jpg                 Your profile photo
+- donut-products.jpg          A photo of Donutties products (hero area)
+- go-ecommerce-profile.jpg    Go-eCommerce profile screenshot
+- sales-report.jpg            Sales transaction report screenshot
+If your actual files use different names or extensions, update the matching src="..." path.
+
+ADDING ANOTHER JOB-SCOPE CARD
+Copy one complete <article class="scope-item">...</article> block,
+paste it beside the other cards, then edit its number, title and paragraph.
+
+CHANGING COLOURS
+Edit the colour values under :root near the top of the <style> section.
+Keep the variable names; change only the hex colour values.
+-->
+
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Donutties Entrepreneurship Practicum portfolio — Haffiz, Co-Logistics Manager.">
+<!-- [EDIT: PAGE TITLE] Text shown in the browser tab. -->
+<title>Donutties / Haffiz — Practicum Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5EBDD;--paper:#FFF9F0;--clay:#B65F3D;--rust:#8E432D;--brown:#392820;--ink:#261D18;--olive:#77734E;--line:#DCCAB6;--muted:#78685D;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65}
+a{color:inherit;text-decoration:none}.shell{width:min(1180px,calc(100% - 42px));margin:auto}
+.masthead{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.masthead b{color:var(--rust);font-weight:500}.masthead .edition{display:flex;gap:18px}
+.hero{position:relative;overflow:hidden;background:var(--brown);color:var(--paper);margin:28px 0 20px;min-height:390px;padding:clamp(28px,5vw,62px);display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.hero:after{content:"D";position:absolute;right:29%;bottom:-170px;font:700 28rem/1 var(--serif);color:rgba(255,249,240,.045);pointer-events:none}
+.hero-copy,.hero-art{position:relative;z-index:1}.overline{font: .72rem var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#E7B08F}
+h1{font:700 clamp(3.1rem,7vw,6rem)/.98 var(--serif);letter-spacing:-.055em;margin:20px 0 18px;max-width:700px}
+.hero p{max-width:560px;color:#E7D9CC;margin:0;font-size:1.02rem}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,249,240,.22)}
+.hero-meta div{display:flex;flex-direction:column}.hero-meta small{font: .65rem var(--mono);color:#D4A88E;text-transform:uppercase;letter-spacing:.1em}.hero-meta strong{font-size:.88rem;font-weight:600;margin-top:3px}
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:250px;position:relative}
+.hero-product-image{width:min(260px,70vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid rgba(255,249,240,.18);box-shadow:0 18px 45px rgba(0,0,0,.24)}
+.donut-stamp{position:absolute;width:min(260px,70vw);aspect-ratio:1;border:1px solid rgba(255,249,240,.55);border-radius:50%;display:grid;place-items:center;position:relative;transform:rotate(-12deg)}
+.donut-stamp:before{content:"";position:absolute;inset:19px;border:1px dashed rgba(255,249,240,.45);border-radius:50%}
+.stamp-inner{font:700 clamp(3rem,6vw,5rem)/.9 var(--serif);text-align:center;color:#E9B18F}
+.stamp-inner small{display:block;font: .65rem var(--mono);letter-spacing:.18em;color:var(--paper);margin-top:13px}
+.stamp-index{position:absolute;bottom:12px;right:0;background:var(--clay);color:white;padding:10px 14px;font: .7rem var(--mono);transform:rotate(12deg)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+.rail{position:sticky;top:20px;background:var(--paper);padding:22px;border:1px solid var(--line)}
+.rail-label{font: .66rem var(--mono);letter-spacing:.12em;color:var(--clay);text-transform:uppercase;margin-bottom:13px}
+.rail nav{display:grid;gap:4px}.rail a{padding:9px 10px;border-left:2px solid transparent;font-size:.85rem;color:var(--muted);transition:.2s}
+.rail a:hover{border-color:var(--clay);background:#F5EBDD;color:var(--ink)}
+.rail-note{margin-top:25px;padding-top:17px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.content{min-width:0}
+.section{background:var(--paper);border:1px solid var(--line);margin-bottom:20px;padding:clamp(22px,3.5vw,36px)}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}
+.section-no{font: .7rem var(--mono);color:var(--clay);letter-spacing:.1em;padding-top:7px}
+h2{font:700 clamp(1.6rem,3vw,2.15rem)/1.15 var(--serif);margin:0;letter-spacing:-.025em}
+.section-intro{color:var(--muted);max-width:670px;margin:0}
+.about-grid{display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:stretch}
+.about-copy p{margin:0;color:#55463D}
+.profile-card{background:#EDE0D0;border:1px dashed #C6AD96;min-height:205px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted)}
+.profile-card b{display:block;color:var(--brown);font-size:.83rem}.profile-card span{font-size:.75rem}
+.scope-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scope-item{padding:18px;background:#F4E9DC;border-top:3px solid var(--clay)}
+.scope-item .n{font: .68rem var(--mono);color:var(--clay)}.scope-item h3{font-size:1rem;margin:8px 0 5px}.scope-item p{font-size:.85rem;color:var(--muted);margin:0}
+.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.evidence{min-height:220px;background:#EDE0D0;border:1px dashed #C6AD96;display:flex;flex-direction:column;justify-content:space-between;padding:17px}
+.evidence .placeholder{flex:1;display:grid;place-items:center;text-align:center;color:#867363;font: .75rem var(--mono);letter-spacing:.04em}
+.evidence footer{display:flex;justify-content:space-between;gap:8px;font: .65rem var(--mono);text-transform:uppercase;color:var(--rust)}
+.audit{margin-top:14px;padding:13px 15px;background:#E8E6D7;border-left:3px solid var(--olive);font-size:.83rem;color:#55543E}
+.contribution{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.contribution:last-child{border:0;padding-bottom:0}
+.contribution .mark{width:34px;height:34px;border-radius:50%;background:var(--clay);color:white;display:grid;place-items:center;font: .7rem var(--mono)}
+.contribution p{margin:0;color:#55463D}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.skill{background:var(--brown);color:var(--paper);padding:17px;min-height:130px}
+.skill small{font: .65rem var(--mono);color:#E7B08F;text-transform:uppercase;letter-spacing:.08em}
+.skill strong{display:block;margin-top:12px;font-size:.9rem;line-height:1.4}
+.reflection{background:var(--clay);color:#FFF9F0;padding:clamp(24px,4vw,38px);position:relative;overflow:hidden}
+.reflection h2{font-size:2rem;margin-bottom:16px}.reflection p{max-width:760px;color:#FFF0E5;margin:0 0 12px}
+.reflection .quote-mark{position:absolute;right:22px;top:-45px;font:16rem/1 var(--serif);color:rgba(255,255,255,.12)}
+.endline{display:flex;justify-content:space-between;gap:15px;padding:22px 0 35px;color:var(--muted);font: .68rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
+
+/* [IMAGE HELPER] Add class="inserted-image" to photos placed in placeholders. */
+.inserted-image{width:100%;height:100%;min-height:165px;display:block;object-fit:cover;object-position:center;border:0}
+.profile-card .inserted-image{min-height:205px}
+.evidence .inserted-image{height:auto;max-height:260px;min-height:165px;object-fit:contain;background:var(--paper)}
+
+@media(max-width:820px){.layout{grid-template-columns:1fr}.rail{position:static}.rail nav{grid-template-columns:repeat(3,1fr)}.rail-note{display:none}.hero{grid-template-columns:1fr .65fr}.about-grid{grid-template-columns:1fr 160px}}
+@media(max-width:600px){.shell{width:calc(100% - 24px)}.masthead .edition{display:none}.hero{grid-template-columns:1fr;padding:27px;gap:12px}.hero-art{min-height:180px}.donut-stamp{width:180px}.hero-meta{gap:18px}.rail nav{grid-template-columns:1fr 1fr}.about-grid,.scope-list,.evidence-grid,.skills-grid{grid-template-columns:1fr}.profile-card{min-height:170px}.section-head{gap:8px}.endline{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead"><div><b>Donutties</b> / Entrepreneurship Practicum</div><div class="edition"><span>Individual Portfolio</span><span>2026</span></div></header>
+  <!-- [EDIT: HERO HEADLINE / YOUR NAME / ROLE] Main introduction area. -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="overline">A practicum in getting things moving</div>
+      <!-- [EDIT: HERO HEADLINE] Change the large heading here. Keep <br> for a line break. -->
+      <h1>Behind every<br>good batch.</h1>
+      <!-- [EDIT: HERO INTRO] Replace this paragraph with your own introduction. -->
+      <p>I'm Haffiz — Co-Logistics Manager at Donutties. This portfolio documents my role, responsibilities, practical contributions and learning throughout our entrepreneurship course.</p>
+      <div class="hero-meta">
+        <div><small>Position</small><strong>Co-Logistics Manager</strong></div>
+        <div><small>Business</small><strong>Donutties</strong></div>
+        <div><small>Focus</small><strong>Operations & fulfilment</strong></div>
+      </div>
+    </div>
+    <div class="hero-art"><img class="hero-product-image" src="images/donut-products.jpg" alt="Donutties donut products"><div class="donut-stamp"><div class="stamp-inner">D<small>DONUTTIES<br>EST. 2026</small></div><div class="stamp-index">FIELD NOTES / 01</div></div></div>
+  </section>
+
+  <div class="layout">
+    <aside class="rail">
+      <div class="rail-label">Portfolio index</div>
+      <nav>
+        <a href="#about">01 / Profile</a><a href="#scope">02 / Job scope</a><a href="#ecommerce">03 / Evidence</a><a href="#contributions">04 / Contributions</a><a href="#skills">05 / Learning</a><a href="#reflection">06 / Reflection</a>
+      </nav>
+      <div class="rail-note">A record of the work behind the product — from order coordination to the final handoff.</div>
+    </aside>
+
+    <main class="content">
+      <!-- [EDIT: ABOUT ME] Edit the paragraph inside this section. -->
+      <section class="section" id="about">
+        <div class="section-head"><div><div class="section-no">01 — PROFILE</div><h2>My role at Donutties</h2></div></div>
+        <div class="about-grid">
+          <div class="about-copy"><p>As Co-Logistics Manager, my role focuses on coordinating the movement of orders, stock and finished products. I help connect production with customer fulfilment, making sure the right items are prepared, accounted for and handed over smoothly.</p></div>
+          <!-- [IMAGE: PROFILE PHOTO] Add images/profile.jpg to your images folder. -->
+          <div class="profile-card"><img class="inserted-image" src="images/profile.jpg" alt="Profile photo"></div>
+        </div>
+      </section>
+
+      <!-- [EDIT: JOB SCOPE ITEM 01–04] Edit each card title and paragraph. -->
+      <section class="section" id="scope">
+        <div class="section-head"><div><div class="section-no">02 — RESPONSIBILITIES</div><h2>Job scope</h2></div></div>
+        <div class="scope-list">
+          <article class="scope-item"><div class="n">01 / ORDER FLOW</div><h3>Order & batch coordination</h3><p>Turned incoming pre-orders and expo requirements into a clearer order flow, keeping quantities and production batches aligned with fulfilment needs.</p></article>
+          <article class="scope-item"><div class="n">02 / QUALITY</div><h3>Packaging & checks</h3><p>Checked order quantities, packaging and labelling before handover, helping ensure each order was prepared accurately and ready to reach its customer.</p></article>
+          <article class="scope-item"><div class="n">03 / FULFILMENT</div><h3>Campus delivery & routing</h3><p>Coordinated collection times, campus drop-off arrangements and handovers so that orders could move smoothly from preparation to delivery.</p></article>
+          <article class="scope-item"><div class="n">04 / RECORDS</div><h3>Stock & sales reconciliation</h3><p>Kept an eye on stock movement and sales records, checking inventory updates and Go-eCommerce entries to support more accurate reporting.</p></article>
+        </div>
+      </section>
+
+      <!-- [EDIT: GO-ECOMMERCE SCREENSHOTS] Replace the two placeholders with img tags. -->
+      <section class="section" id="ecommerce">
+        <div class="section-head"><div><div class="section-no">03 — DOCUMENTATION</div><h2>Go-eCommerce evidence</h2></div></div>
+        <p class="section-intro">Screenshots and transaction records supporting the business activity carried out during the practicum.</p>
+        <div class="evidence-grid" style="margin-top:18px">
+          <!-- [IMAGE: GO-ECOMMERCE PROFILE] Add images/go-ecommerce-profile.jpg. -->
+          <div class="evidence"><img class="inserted-image" src="images/go-ecommerce-profile.jpg" alt="Go-eCommerce profile screenshot"><footer><span>Go-eCommerce profile</span><span>Evidence 01</span></footer></div>
+          <!-- [IMAGE: SALES TRANSACTION REPORT] Add images/sales-report.jpg. -->
+          <div class="evidence"><img class="inserted-image" src="images/sales-report.jpg" alt="Sales transaction report"><footer><span>Sales transaction report</span><span>Evidence 02</span></footer></div>
+        </div>
+        <div class="audit"><b>Reporting check:</b> Confirm unit counts, bundles and totals in the platform export match the figures shown in the team report.</div>
+      </section>
+
+      <!-- [EDIT: KEY CONTRIBUTION 01–03] Edit the three contribution statements. -->
+      <section class="section" id="contributions">
+        <div class="section-head"><div><div class="section-no">04 — WORK COMPLETED</div><h2>Key contributions</h2></div></div>
+        <div class="contribution"><div class="mark">01</div><p><strong>Helped keep orders moving.</strong> Contributed to the coordination of customer orders and fulfilment tasks, supporting an organised flow from preparation to handover.</p></div>
+        <div class="contribution"><div class="mark">02</div><p><strong>Supported the team behind the sales.</strong> Took part in the practical work that kept the logistics side of Donutties operating alongside the team's wider selling activities.</p></div>
+        <div class="contribution"><div class="mark">03</div><p><strong>Built a clearer picture of business operations.</strong> Gained first-hand experience of how timing, stock, communication and teamwork come together to support a small student-run business.</p></div>
+      </section>
+
+      <!-- [EDIT: SKILL 01–03] Edit the three skills cards. -->
+      <section class="section" id="skills">
+        <div class="section-head"><div><div class="section-no">05 — TAKEAWAYS</div><h2>Knowledge & skills learnt</h2></div></div>
+        <div class="skills-grid">
+          <div class="skill"><small>01 / Operations</small><strong>Planning production batches, monitoring stock movement and understanding the care needed when handling fresh, perishable products.</strong></div>
+          <div class="skill"><small>02 / Digital commerce</small><strong>Keeping digital order records organised, tracking transaction details and checking sales information for accuracy.</strong></div>
+          <div class="skill"><small>03 / Collaboration</small><strong>Communicating updates clearly, coordinating responsibilities between teammates and responding when operational issues arise.</strong></div>
+        </div>
+      </section>
+
+      <!-- [EDIT: REFLECTION] Edit the heading and reflection paragraphs. -->
+      <section class="reflection" id="reflection">
+        <div class="quote-mark">“</div><div class="section-no" style="color:#F4C7A9">06 — REFLECTION</div>
+        <h2>Behind every smooth sale is a system that works.</h2>
+        <p>This experience showed me that running a business involves far more than creating a product people want to buy. Every order depends on planning, accurate stock records, careful packaging and timely coordination. When these details are managed well, the entire customer experience becomes more dependable.</p>
+        <p>Looking back, I can see opportunities to make the process even more efficient. For a future sales cycle, I would introduce earlier order cut-off times, use a consistent format for recording bundles and review platform transactions daily. These small improvements would make it easier to spot discrepancies early and keep the team prepared throughout the campaign.</p>
+      </section>
+    </main>
+  </div>
+  <!-- [EDIT: FOOTER] Edit the small text at the bottom. -->
+  <footer class="endline"><span>Donutties / Entrepreneurship Practicum</span><span>Individual portfolio · Haffiz</span></footer>
+</div>
+</body>
+</html>
